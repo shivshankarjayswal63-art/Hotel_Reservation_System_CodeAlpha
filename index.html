@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hotel Reservation System - Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect rx='14' width='64' height='64' fill='%2360a5fa'/%3E%3Ctext x='32' y='42' font-size='32' text-anchor='middle' fill='white' font-family='Arial, sans-serif'%3EHR%3C/text%3E%3C/svg%3E">
+  <meta name="theme-color" content="#0b1020" />
+</head>
+<body>
+  <header>
+    <div class="wrap title">
+      <div class="logo">🏨</div>
+      <div>
+        <h1>Hotel Reservation System</h1>
+        <div class="muted">Search • Book • Manage • Pay (simulated)</div>
+      </div>
+      <div class="header-actions">
+        <div class="stats">
+          <span class="stat-item">
+            <span class="stat-number" id="totalRooms">18</span>
+            <span class="stat-label">Rooms</span>
+          </span>
+          <span class="stat-item">
+            <span class="stat-number" id="availableRooms">18</span>
+            <span class="stat-label">Available</span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </header>
+ 
+  <!-- Hero Background and Hotel Signboard -->
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div id="hotelSignboard" class="hotel-signboard" aria-label="Hotel Name">THE ZAYA PARADISE</div>
+
+  <!-- Launch Splash -->
+  <dialog id="splashModal" class="splash-modal" aria-label="Welcome">
+    <div class="splash-inner">
+      <div class="splash-emblem">🏨</div>
+      <div class="splash-title">THE ZAYA PARADISE</div>
+      <div class="splash-sub">Welcome to your stay</div>
+    </div>
+  </dialog>
+ 
+  <main class="wrap mt16">
+    <!-- Dashboard Overview -->
+    <section class="dashboard-overview">
+      <div class="overview-card">
+        <div class="overview-icon">📊</div>
+        <div class="overview-content">
+          <h3>Today's Overview</h3>
+          <div class="overview-stats">
+            <div class="overview-stat">
+              <span class="stat-value" id="todayCheckins">0</span>
+              <span class="stat-label">Check-ins</span>
+            </div>
+            <div class="overview-stat">
+              <span class="stat-value" id="todayCheckouts">0</span>
+              <span class="stat-label">Check-outs</span>
+            </div>
+            <div class="overview-stat">
+              <span class="stat-value" id="todayRevenue">₹0</span>
+              <span class="stat-label">Revenue</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="overview-card">
+        <div class="overview-icon">💰</div>
+        <div class="overview-content">
+          <h3>Revenue Summary</h3>
+          <div class="revenue-chart">
+            <div class="chart-bar" style="height: 60%"></div>
+            <div class="chart-bar" style="height: 80%"></div>
+            <div class="chart-bar" style="height: 45%"></div>
+            <div class="chart-bar" style="height: 90%"></div>
+            <div class="chart-bar" style="height: 70%"></div>
+            <div class="chart-bar" style="height: 85%"></div>
+            <div class="chart-bar" style="height: 65%"></div>
+          </div>
+          <div class="chart-labels">
+            <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid">
+      <!-- Search & Filters -->
+      <section class="card search-section">
+        <h2>🔍 Find Rooms</h2>
+        <div class="row mt12">
+          <div>
+            <label>Check-in</label>
+            <input id="checkIn" type="date" />
+          </div>
+          <div>
+            <label>Check-out</label>
+            <input id="checkOut" type="date" />
+          </div>
+        </div>
+        <div class="row mt12">
+          <div>
+            <label>Category</label>
+            <select id="category">
+              <option value="any">Any Category</option>
+              <option>Standard</option>
+              <option>Deluxe</option>
+              <option>Suite</option>
+            </select>
+          </div>
+          <div>
+            <label>Guests</label>
+            <select id="guests">
+              <option>1</option><option>2</option><option>3</option><option>4</option>
+            </select>
+          </div>
+        </div>
+        <button id="searchBtn" class="btn mt16">
+          <span class="btn-icon">🔍</span>
+          Search Availability
+        </button>
+        <div class="divider"></div>
+        <div class="search-tips">
+          <div class="tip">
+            <span class="tip-icon">💡</span>
+            <span>Results exclude rooms overlapping your selected dates</span>
+          </div>
+          <div class="tip">
+            <span class="tip-icon">⚡</span>
+            <span>Instant availability checking</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Search Results -->
+      <section class="card results-section">
+        <div class="section-header">
+          <h2>🏠 Available Rooms</h2>
+          <div class="results-count" id="resultsCount">0 rooms found</div>
+        </div>
+        <div id="results" class="list mt12"></div>
+      </section>
+
+      <!-- Your Reservations -->
+      <section class="card reservations-section">
+        <div class="section-header">
+          <h2>📋 Your Reservations</h2>
+          <div class="reservations-count" id="reservationsCount">0 active</div>
+        </div>
+        <div class="muted" style="font-size:12px;margin-bottom:12px">Stored locally on your device.</div>
+        <div id="reservations" class="reservations mt12"></div>
+      </section>
+    </div>
+
+    <!-- Quick Actions -->
+    <section class="quick-actions mt24">
+      <h2>Quick Actions</h2>
+      <div class="action-grid">
+        <button class="action-btn" onclick="showQuickStats()">
+          <span class="action-icon">📈</span>
+          <span>View Statistics</span>
+        </button>
+        <button class="action-btn" onclick="exportData()">
+          <span class="action-icon">📤</span>
+          <span>Export Data</span>
+        </button>
+        <button class="action-btn" onclick="clearAllData()">
+          <span class="action-icon">🗑️</span>
+          <span>Clear All</span>
+        </button>
+        <button class="action-btn" onclick="showHelp()">
+          <span class="action-icon">❓</span>
+          <span>Help</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Payment Modal -->
+  <dialog id="payModal">
+    <div class="modal-head">
+      <strong>💳 Payment Details</strong>
+      <button id="closePay" class="btn-outline">✕</button>
+    </div>
+    <div class="modal-body">
+      <div id="paySummary" class="badge"></div>
+      <div class="pay-tabs mt12">
+        <button id="tabCard" class="tab active">Card</button>
+        <button id="tabUPI" class="tab">UPI</button>
+      </div>
+
+      <!-- Card Section -->
+      <div id="payCardSection" class="mt12">
+        <div class="row mt16">
+          <div>
+            <label>Cardholder Name</label>
+            <input id="cardName" placeholder="Jane Doe" />
+          </div>
+          <div>
+            <label>Card Number</label>
+            <input id="cardNumber" placeholder="4242 4242 4242 4242" />
+          </div>
+        </div>
+        <div class="row mt12">
+          <div>
+            <label>Expiry</label>
+            <input id="exp" placeholder="MM/YY" />
+          </div>
+          <div>
+            <label>CVV</label>
+            <input id="cvv" placeholder="123" />
+          </div>
+        </div>
+      </div>
+
+      <!-- UPI Section -->
+      <div id="payUpiSection" class="mt12" style="display:none">
+        <label>UPI ID</label>
+        <input id="upiId" placeholder="username@upi" />
+        <div class="muted mt8" style="font-size:12px">Example: yourname@upi, user@okaxis, user@oksbi</div>
+      </div>
+
+      <button id="payNow" class="btn mt16">
+        <span class="btn-icon">💳</span>
+        Pay Now
+      </button>
+    </div>
+  </dialog>
+
+  <!-- Stats Modal -->
+  <dialog id="statsModal">
+    <div class="modal-head">
+      <strong>📊 Hotel Statistics</strong>
+      <button id="closeStats" class="btn-outline">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <h3>Room Distribution</h3>
+          <div class="room-stats">
+            <div class="room-stat">
+              <span class="room-type">Standard</span>
+              <span class="room-count">12 rooms</span>
+            </div>
+            <div class="room-stat">
+              <span class="room-type">Deluxe</span>
+              <span class="room-count">34 rooms</span>
+            </div>
+            <div class="room-stat">
+              <span class="room-type">Suite</span>
+              <span class="room-count">45 rooms</span>
+            </div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <h3>Occupancy Rate</h3>
+          <div class="occupancy-circle">
+            <span class="occupancy-percent" id="occupancyPercent">0%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-text">
+        © 2025 Hotel Reservation System. All rights reserved.
+        <div>Developed with ❤️ by</div>
+        <div><strong>Shivshankar Kumar Jaysawal</strong></div>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
